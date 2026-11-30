@@ -1,0 +1,5 @@
+# Additional dependencies; preserve the repository's existing requirements.txt.
+numpy>=1.26
+pandas>=2.0
+torch>=2.1
+sentence-transformers>=2.7

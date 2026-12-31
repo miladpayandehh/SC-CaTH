@@ -13,3 +13,4 @@ python verify.py > results/reconstruction.txt
 python analysis.py > results/audit.txt
 python report.py
 python export.py
+python sensitivity.py

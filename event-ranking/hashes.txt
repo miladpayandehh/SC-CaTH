@@ -1,3 +1,0 @@
-e5a43bcc2815f86c96e8f6e64802bdcb19adcfd630106aba91b282eb746049cf  data/congress-bills.tar.gz
-c5440bb84ce969d5f0ad7cdca7549457206b8fdad5e160e6d19db1452e4ba9ae  data/email-Enron.tar.gz
-cf6632dfffd64739ed252ea8c0fbf29bf450fd3119bf9ac7358477ec832f0e17  data/email-Eu.tar.gz

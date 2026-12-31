@@ -1,6 +1,0 @@
-e5a43bcc2815f86c96e8f6e64802bdcb19adcfd630106aba91b282eb746049cf  data/congress-bills.tar.gz
-b0ce4f74cf27544d0af85e645f6b823fab02e671b869785f6b6cf730a468b7fe  data/contact-high-school.tar.gz
-61586d1f66c00a55f084c072266ebb3bfc5de4cb30672ec535264d3bdf009e26  data/contact-primary-school.tar.gz
-c5440bb84ce969d5f0ad7cdca7549457206b8fdad5e160e6d19db1452e4ba9ae  data/email-Enron.tar.gz
-cf6632dfffd64739ed252ea8c0fbf29bf450fd3119bf9ac7358477ec832f0e17  data/email-Eu.tar.gz
-421975a4af52263045bbf710e55b73536af284acba4e5afc9390f877f180ff6f  data/NDC-classes.tar.gz

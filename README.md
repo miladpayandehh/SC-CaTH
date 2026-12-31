@@ -1,8 +1,10 @@
 # Temporal group events and first co-occurrence prediction
 
-**Current study** — [Paper code and reproduction guide](event-ranking/README.md) · [Aggregate results](event-ranking/results/summary.csv) · [Paired contrasts](event-ranking/results/contrasts.csv)
+**Current study** — [Timestamp resolution and ranking sensitivity](timestamp-bounds/README.md) · [Six-stream evaluation](timestamp-bounds/results/means.csv) · [Paired contrasts](timestamp-bounds/results/diff.csv) · [Change limits](timestamp-bounds/results/budgets.csv)
 
-The new study uses real event streams and controlled synthetic experiments. Run its scripts from the [event-ranking](event-ranking/) directory. The historical root-level files below support a different synthetic prototype. They are retained for provenance and should not be used as evidence for the new results or as validation of historical performance claims.
+**Earlier three-stream analysis** — [Paper code and reproduction guide](event-ranking/README.md) · [Aggregate results](event-ranking/results/summary.csv) · [Paired contrasts](event-ranking/results/contrasts.csv)
+
+The earlier three-stream analysis uses real event streams and controlled synthetic experiments. Run its scripts from the [event-ranking](event-ranking/) directory. The historical root-level files below support a different synthetic prototype. They are retained for provenance and should not be used as evidence for the new results or as validation of historical performance claims.
 
 ---
 

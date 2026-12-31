@@ -25,3 +25,5 @@ For a quick rebuild of the displays only, create tables, copy the root CSV files
 ## Interpretation
 
 The development split logs losses only. No early stopping is used. A first author observation in a corpus is not the beginning of employment. A shared byline does not measure interpersonal acceptance. Results concern future recorded coauthorship among active contributors, conditional on at least one eligible new coauthor. The accompanying manuscript details source limitations, simulation rules and the role of AI assistance.
+
+intervene.py applies fixed-weight feature removals to seed zero. It records the effect of zeroing within-document counts, transferred title scores and the three-step walk separately before scaling. sensitivity.csv reports full minus modified NDCG and ordered list changes. This is an exploratory sensitivity analysis. It does not estimate a causal effect or replace an independently trained ablation.

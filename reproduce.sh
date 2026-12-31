@@ -19,6 +19,7 @@ python bench.py RFC ACL EMNLP >train.log
 python common.py RFC ACL EMNLP >common.log
 python simulate.py >synthetic.log
 python audit.py >audit.log
+python intervene.py >intervene.log
 python latency.py
 python analyse.py >analyse.log
 python repeat.py

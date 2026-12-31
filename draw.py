@@ -50,6 +50,8 @@ def table(name,rows):
  Path('tables/'+name+'.tex').write_text('\n'.join(row(r) for r in rows)+'\n')
 def bold(x):return r'\textbf{'+f'{x:.4f}'+'}'
 def report():
+ h=load("sensitivity")
+ table("sensitivity",[[row.d,row.feature,bold(row.N) if row.feature=="Full" else row.N,row.changed,row.loss] for row in h.itertuples()])
  a=load('metrics');g=load('gates');b=load('effects');e=load('entry');c=load('caps');p=load('pools');s=load('simulation');m=load('masks');v=load('years');r=load('seeds');t=load('latency')
  dat=pd.read_csv('snapshot.log',sep=' ',names='d docs terms people single total'.split())
  table('data',[[z.d,z.docs,z.people,z.single,z.total,z.terms] for z in dat.itertuples()])
@@ -80,7 +82,7 @@ def report():
  table('thin',rows)
  table('time',[[d,n,round(q.ms.median(),3),round(q.ms.quantile(.9),3)] for (d,n),q in t.groupby(['d','n'])])
  table('year',[[d,y,z.N.Walk3,z.N.Graph,z.N.Profile,z.N.Equal,bold(z.N.CaTH)] for (d,y),q in v.groupby(['d','t']) for z in [q.set_index('m')]])
- fig,aa=panels('Active candidates (thousands)')
+ fig,aa=panels('Active roster (thousands)')
  for d,ax in zip(D,aa):
     z=np.array([q[1:] for q in clock if q[0]==d]);ax.bar(range(4),z[:,1]/1000,color=C[2],width=.57);ax.set_xticks(range(4),['2022','2023','2024','2025'],fontsize=7)
  save(2)

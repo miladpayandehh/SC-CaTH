@@ -1,0 +1,7 @@
+dataset,times,events,recovered,intersection,mismatched_times,duplicate_events
+email-Enron,10366,10452,10450,10450,0,2
+contact-high-school,7375,172035,172035,172035,0,0
+contact-primary-school,3100,106879,106879,106879,0,0
+email-Eu,207357,209005,209002,209002,0,3
+congress-bills,5646,105929,709494,88165,3454,5896
+NDC-classes,5737,46283,17314,17293,313,28358

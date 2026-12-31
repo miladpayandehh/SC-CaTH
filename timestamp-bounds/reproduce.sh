@@ -14,4 +14,7 @@ python verify.py
 python summarize.py > results/audit.log
 python limits.py
 python multiscale.py > results/dual.log
+python crosscheck.py > results/cross.log
+mkdir -p display
+cp results/reference.tex display/
 python report.py

@@ -26,3 +26,5 @@ The script downloads the original three time-stamped simplex archives, checks SH
 * For an independent tabular check of a private replication package, use python analysis.py after constructing the cache. Exact timings or identical floating-point outputs across platforms are not guaranteed. No fitted model is needed to audit ranks. The manuscript's supplementary package includes per-query results. This public directory publishes source code and aggregate tables only.
 
 The analysis is exploratory. Anchor-cluster intervals condition on the observed streams and do not address dependencies across anchors. The legislative timestamps identify bill introduction, not necessarily the date of each cosponsorship. This is a retrospective benchmark, not a deployable prediction system.
+
+The crossed sensitivity analysis in sensitivity.py independently resamples five matched fits and the observed anchor clusters. It writes results/crossed.csv. The replication script runs this after generating the main tables. The report generator writes table fragments, which were expanded into the submission source to keep the manuscript in a single TeX file.

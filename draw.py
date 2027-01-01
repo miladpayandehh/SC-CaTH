@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 mpl.rcParams.update(
     {
         "font.family": "DejaVu Sans",
-        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
         "font.size": 8.6,
         "axes.spines.top": False,
         "axes.spines.right": False,
@@ -51,143 +51,189 @@ ink = "#162f43"
 def save(i):
     fig = plt.gcf()
     Path("article").mkdir(exist_ok=True)
-    fig.savefig(f"article/Fig{i}.pdf", metadata={"CreationDate": None})
+    fig.savefig(f"article/Fig{i}.eps", format="eps")
+    path = Path(f"article/Fig{i}.eps")
+    # Keep separately subsetted fonts distinct in the combined PostScript file.
+    prefix = f"/SCFIG{chr(64+i)}+LiberationSans".encode()
+    path.write_bytes(path.read_bytes().replace(b"/LiberationSans", prefix))
     plt.close(fig)
 
 
 def arch():
-    fig = plt.figure(figsize=(W, 171 / 25.4))
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 119), ylim=(171, 0))
-    ax.axis("off")
+    from matplotlib.patches import Circle, Ellipse, FancyBboxPatch
 
-    def label(x, y, t, b=False, c=ink):
+    fig = plt.figure(figsize=(W, 180 / 25.4))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 119), ylim=(180, 0))
+    ax.axis("off")
+    teal, amber, blue, plum = "#00615F", "#91401D", "#23477B", "#653E73"
+    rule = "#91A3AF"
+
+    def word(x, y, t, color=ink, bold=False, anchor="center", size=8.2):
         ax.text(
             x,
             y,
             t,
-            ha="center",
+            color=color,
+            weight="bold" if bold else "normal",
             va="center",
-            fontsize=8.6 if b else 8.2,
-            color=c,
-            weight="bold" if b else "normal",
-            linespacing=1.25,
+            ha=anchor,
+            fontsize=size,
+            linespacing=1.2,
+            zorder=5,
         )
 
-    def box(x, y, w, h, title, desc, c=ink):
-        ax.add_patch(Rectangle((x - w / 2, y), w, h, ec=c, lw=0.8, fc="white"))
-        ax.plot([x - w / 2, x + w / 2], [y, y], lw=1.8, c=c, solid_capstyle="butt")
-        label(x, y + 3.4, title, True, c)
-        label(x, y + (h + 6) / 2, desc)
+    def wire(points, color=ink, width=0.7, dash=False):
+        ax.plot(*zip(*points), lw=width, c=color, ls="--" if dash else "-", zorder=1)
 
-    def wire(points):
-        ax.plot(*zip(*points), color=ink, lw=0.8)
-
-    def down(x, y, end):
+    def arrow(x, y, u, v, color=ink):
         ax.annotate(
             "",
-            (x, end),
+            (u, v),
             (x, y),
             arrowprops=dict(
                 arrowstyle="-|>",
-                lw=0.8,
                 shrinkA=0,
-                shrinkB=0.8,
-                color=ink,
-                mutation_scale=8,
+                shrinkB=0,
+                color=color,
+                lw=0.8,
+                mutation_scale=7,
             ),
         )
 
-    box(
+    def rect(x, y, w, h, edge=ink, fill="white"):
+        ax.add_patch(
+            FancyBboxPatch(
+                (x - w / 2, y - h / 2),
+                w,
+                h,
+                boxstyle="round,pad=0,rounding_size=1.25",
+                fc=fill,
+                ec=edge,
+                lw=0.75,
+                zorder=2,
+            )
+        )
+
+    def stage(y, letter, name, end):
+        rect(4, y, 6, 5.5, ink, ink)
+        word(4, y, letter, "white", True, size=9)
+        word(9.5, y, name, ink, True, "left", 9)
+        wire([(end, y), (118, y)], rule, 0.55)
+
+    stage(3.5, "a", "History available at the start of year t", 69)
+    ax.add_patch(Ellipse((16, 17), 26, 18, ec=teal, fc="none", lw=1.1))
+    for y in (12.8, 21.2):
+        x = 32.5
+        ax.add_patch(
+            Ellipse(
+                (x, (17 + y) / 2),
+                29,
+                7.5,
+                angle=np.degrees(np.arctan((17 - y) / 20)),
+                ec=blue,
+                fc="none",
+                lw=0.85,
+                ls="--",
+            )
+        )
+    for x, y, key, col in [
+        (9, 17, "u", teal),
+        (22.5, 12.8, "i", ink),
+        (22.5, 21.2, "j", ink),
+        (42.5, 17, "v", blue),
+    ]:
+        ax.add_patch(Circle((x, y), 2.8, ec=col, fc="white", lw=0.85, zorder=3))
+        word(x, y, key, col, True)
+    word(24, 29.2, "One shared pair in u’s byline", teal, True)
+    arrow(48, 17, 54, 17)
+    rect(87, 17.9, 62, 20.4, rule)
+    word(87, 11.2, "Prior documents only", blue, True)
+    word(87, 17.1, "Years, titles and contributor sets\nFour-year active roster")
+    word(87, 24.2, "Exclude u and all earlier partners", ink, True)
+    stage(35, "b", "Pair features and input routing", 60)
+    xs = [58, 74, 90, 108]
+    colors = [teal, blue, amber, plum]
+    for x, c, name in zip(xs, colors, ["Profile", "Graph", "Joint", "Gate"]):
+        word(x, 41, name, c, True)
+    word(2, 41, "Raw columns", ink, True, "left")
+    rows = [
+        ("1 to 8", "Activity", "111", "1 to 4"),
+        ("9 to 11", "Title cosines", "101", ""),
+        ("12 to 15", "Degree and mass", "011", "12, 14"),
+        ("16 to 20", "Paths", "011", ""),
+        ("21, 22", "Byline counts", "011", ""),
+        ("23, 24", "Title transfer", "001", ""),
+    ]
+    for k, (cols, name, bits, gate) in enumerate(rows):
+        y = 46.5 + k * 5
+        wire([(1, y - 2.5), (118, y - 2.5)], rule, 0.32)
+        word(2, y, cols, ink, False, "left")
+        word(18, y, name, ink, False, "left")
+        for x, c, b in zip(xs, colors, bits):
+            if b == "1":
+                ax.add_patch(Circle((x, y), 1.07, color=c))
+        word(xs[3], y, gate, plum, True)
+    rect(59.5, 78, 117, 6.3, ink, ink)
+    word(
         59.5,
-        1,
-        117,
-        14,
-        "History frozen before the prediction year",
-        "Document years, contributor sets and titles\nActive in the last four years   /   exclude self and all previous partners",
+        78,
+        "Scale, log transform, standardise on training pairs, clip to [−6, 6]",
+        "white",
+        True,
     )
-    down(59.5, 15, 21)
-    box(
-        59.5,
-        21,
-        117,
-        19,
-        "Feature construction for each eligible pair",
-        "8 activity measures   +   3 title similarities   +   4 network summaries\n5 path scores   +   2 byline counts   +   2 profile transfers\nScale and log transform, standardise on training rows, clip to [−6, 6]",
-    )
-    xs = [18, 54, 90]
-    wire([(18, 45), (115, 45), (115, 79)])
-    wire([(59.5, 40), (59.5, 45)])
-    for x in xs:
-        down(x, 45, 51)
-    for j, (x, name, cols) in enumerate(
+    stage(86.5, "c", "Expert scores and anchor weights", 64)
+    for k, (x, c, name, width, output) in enumerate(
         zip(
-            xs,
-            ["Profile   /   11", "Graph   /   19", "Joint   /   24"],
-            ["1 to 11", "1 to 8, 12 to 22", "1 to 24"],
+            [14.5, 43.5, 72.5, 103.5],
+            colors,
+            ["Profile", "Graph", "Joint", "Anchor gate"],
+            [11, 19, 24, 6],
+            ["p", "r", "b", "g"],
         )
     ):
-        box(
-            x,
-            51,
-            34,
-            20,
-            name,
-            "Inputs " + cols + "\n32 SiLU, 16 SiLU\nOne logit",
-            C[j],
-        )
-        wire([(x, 71), (x, 76)])
-    wire([(18, 76), (90, 76)])
-    down(29, 76, 83)
-    wire([(115, 79), (89, 79)])
-    down(89, 79, 83)
-    box(
-        29,
-        83,
-        56,
-        19,
-        "Three scores per candidate",
-        "Independent parameters\nAuxiliary binary losses\nduring training",
-        C[2],
-    )
-    box(
-        89,
-        83,
-        58,
-        19,
-        "One gate per anchor",
-        "Inputs 1 to 4, 12 and 14\n12 SiLU units, 3 linear outputs\nSoftmax weights",
-        C[0],
-    )
-    wire([(29, 102), (29, 107), (89, 107), (89, 102)])
-    down(59.5, 107, 113)
-    box(
+        word(x, 93, name, c, True)
+        rect(x, 99, 26, 6, c)
+        word(x, 99, f"{width} inputs", c, True)
+        arrow(x, 102, x, 105, c)
+        rect(x, 109, 26, 7, c)
+        word(x, 109, "12 SiLU" if k == 3 else "32 SiLU", c)
+        arrow(x, 112.5, x, 115.5, c)
+        rect(x, 119.5, 26, 7, c)
+        word(x, 119.5, "3 linear" if k == 3 else "16 SiLU", c)
+        arrow(x, 123, x, 126, c)
+        rect(x, 130, 26, 7, c, c)
+        word(x, 130, "Softmax g" if k == 3 else "Logit " + output, "white", True)
+        wire([(x, 133.5), (x, 137)], c)
+    wire([(14.5, 137), (72.5, 137)])
+    arrow(43.5, 137, 43.5, 140)
+    wire([(103.5, 137), (83, 137)], plum)
+    arrow(83, 137, 83, 140, plum)
+    rect(59.5, 144.2, 103, 8, ink)
+    word(
         59.5,
-        113,
-        117,
-        15,
-        "CaTH score   /   weighted sum of logits",
-        "Training loss = binary loss on the mixture + mean expert loss\nAt inference, all candidates for an anchor share the same weight vector",
-        C[0],
+        144.2,
+        "s = g₁ p + g₂ r + g₃ b      /      one weight vector per anchor",
+        ink,
+        True,
     )
-    down(59.5, 128, 134)
-    box(
-        59.5,
-        134,
-        117,
-        13,
-        "Rank the complete eligible set",
-        "Keep the ten highest scores and compare with the Graph top ten",
-    )
-    down(59.5, 147, 153)
-    box(
-        59.5,
-        153,
-        117,
-        16,
-        "Optional replacement rule",
-        "Compute the largest absolute change over binary relevance sets\nAccept within tolerance, otherwise retain the Graph list",
-        C[1],
-    )
+    stage(153.5, "d", "Fitting and prediction", 47)
+    for x, c, title, desc in [
+        (
+            28,
+            teal,
+            "Training",
+            "Binary loss on s plus the mean\nloss on p, r and b\nAdamW, 100 updates",
+        ),
+        (
+            89,
+            blue,
+            "Inference",
+            "Rank all eligible candidates by s\nOptional bound on top ten change\nRetain Graph if above tolerance",
+        ),
+    ]:
+        rect(x, 168, 54 if x == 28 else 58, 21, c)
+        word(x, 161.4, title, c, True)
+        word(x, 170.2, desc)
     save(1)
 
 
@@ -470,6 +516,16 @@ def report():
             for z in [q.set_index("m")]
         ],
     )
+    cost = pd.read_csv("tables/profile_cost.csv").set_index(["method", "d"])
+    rows = []
+    for name in ["Walk3", "Graph", "Flat", "Equal", "CaTH"]:
+        fields = [name]
+        for d in ["ACL", "EMNLP", "RFC"]:
+            fields.extend(f"{cost.loc[(name, d), k]:.3f}" for k in ("median", "p90"))
+        if name == "CaTH":
+            fields = [r"\textbf{" + f + "}" for f in fields]
+        rows.append(" & ".join(fields) + r" \\")
+    Path("tables/listcost.tex").write_text("\n".join(rows) + "\n")
     fig, aa = panels("Active roster (thousands)")
     for d, ax in zip(D, aa):
         z = np.array([q[1:] for q in clock if q[0] == d])

@@ -28,4 +28,6 @@ python analyse.py >analyse.log
 python repeat.py
 python verify_results.py
 python balance.py
+python check_math.py
+python profile_cost.py
 python draw.py

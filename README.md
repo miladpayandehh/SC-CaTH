@@ -4,7 +4,7 @@ Career-conditioned temporal hypergraphs for recommending new professional collab
 
 ## What the evidence supports
 
-Across 2,162 test queries the mixture improves on its graph branch in RFC. Walk3 is stronger on both conference corpora. On 77 RFC anchors with exactly one earlier document, the mixture scores 0.1876 in NDCG@10 versus 0.1365 for Graph. Equal mixing and independently fitted feature models remain important controls. The study makes no claim of personalised recommendations without evidence about the requester. Earlier repository versions can be inspected on the archive-before-professional-rewrite branch.
+The study covers 2,162 test queries, including 562 in RFC. Walk3 is stronger on both conference corpora. On 77 RFC anchors with exactly one earlier document, the mixture scores 0.1876 in NDCG@10 versus 0.1365 for Graph. Equal mixing and independently fitted feature models remain important controls. The study makes no claim of personalised recommendations without evidence about the requester. Earlier repository versions can be inspected on the archive-before-professional-rewrite branch.
 
 ## Reproduce
 
@@ -20,10 +20,18 @@ The original dated sources are the ACL Anthology XML repository (https://github.
 - thinning.py and repeat.py test five nested random document masks at each of two retention levels for the first fit. audit.py separately tests alternative pools and computes a no-profile entry baseline. Matched uses future outcomes only for diagnostics. simulate.py fits the same feature networks on 20 controlled streams.
 - analyse.py recomputes metrics from ranks. metrics.csv includes denominators, query and anchor means. effects.csv uses paired anchor and fit resampling, with Holm adjustment only on the three focal contrasts. caps.csv reports changes from Graph to CaTH. These caps apply to observed list pairs. latency.py measures scoring with features already in memory. draw.py generates vector figures and table bodies. The runtime logs report shared-host measurements, which vary by run.
 
-For a quick rebuild of the displays only, create tables, copy the root CSV files into it and run python draw.py. In the private replication bundle the CSV files are already under tables. Every test ranking file uses ascending anchor IDs. The cumulative positive counts in size delimit the flat target and rank arrays. count delimits candidates. For a fixed origin the same random tie keys apply across the main methods.
+Every test ranking file uses ascending anchor IDs. The cumulative positive counts in size delimit the flat target and rank arrays. count delimits candidates. For a fixed origin the same random tie keys apply across the main methods.
 
 ## Interpretation
 
 The development split logs losses only. No early stopping is used. A first author observation in a corpus is not the beginning of employment. A shared byline does not measure interpersonal acceptance. Results concern future recorded coauthorship among active contributors, conditional on at least one eligible new coauthor. The accompanying manuscript details source limitations, simulation rules and the role of AI assistance.
 
 intervene.py applies fixed-weight feature removals to seed zero. It records the effect of zeroing within-document counts, transferred title scores and the three-step walk separately before scaling. sensitivity.csv reports full minus modified NDCG and ordered list changes. This is an exploratory sensitivity analysis. It does not estimate a causal effect or replace an independently trained ablation.
+
+## Paired checks and figures
+
+balance.py counts gains, ties and losses in NDCG at ten for anchors with one prior document. Each anchor contributes one average after pooling fits and years. The gain and cost columns divide by all anchors. The study uses a tolerance of 1e-12 only for classifying ties. The RFC contrast with Graph has 34 gains, 30 ties and 13 losses. This breakdown is exploratory.
+
+verify_results.py checks the byline example, enumerates binary relevance sets and reconciles subgroup means. The main run and repeat agree on all 984 compressed NumPy files. The repeat uses the same host and coded records. latency.csv supplies the original timing panel and latency_repeat.csv records the separate run. Execution times can change between runs.
+
+For a clean manuscript plot build, copy the root CSV files to tables/ beside the scripts and run python draw.py. It reads the three corpus logs at the root and writes Fig1.pdf through Fig13.pdf in article/. Use Liberation Sans and Matplotlib 3.10.8. Run bash export_eps.sh for the print versions with Poppler installed.

@@ -4,11 +4,14 @@ cd "$(dirname "$0")"
 source env.sh
 mkdir -p tmp out tables xml
 g++ -O3 -std=c++17 -shared -fPIC rank.cpp -o rank.so
-if [ ! -e ACL.jsonl.gz ];then
+if [[ ! -f ACL.jsonl.gz && ! -f EMNLP.jsonl.gz && ! -f RFC.jsonl.gz ]]; then
  python get.py > get.log
  sha256sum -c xml.sha256
  python snapshot.py > snapshot.log
  python validate.py > validate.log
+else
+ for d in ACL EMNLP RFC; do test -s "$d.jsonl.gz" || exit 1; done
+ sha256sum -c snapshots.sha256
 fi
 for d in ACL EMNLP RFC;do
  python features.py "$d" > "$d.log"
@@ -23,4 +26,6 @@ python intervene.py >intervene.log
 python latency.py
 python analyse.py >analyse.log
 python repeat.py
+python verify_results.py
+python balance.py
 python draw.py

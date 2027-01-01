@@ -31,3 +31,22 @@ python balance.py
 python check_math.py
 python profile_cost.py
 python draw.py
+mkdir -p cache
+if [[ ! -f NAACL.jsonl.gz || ! -f AMiner.jsonl.gz ]];then
+ python external.py >external.log
+ sha256sum -c external.sha256
+fi
+for d in NAACL AMiner;do
+ test "$(gzip -dc "$d.jsonl.gz"|sha256sum|cut -d' ' -f1)" = "$(awk -v d="$d" '$2==d{print $1}' extra.sha256)"
+done
+sites=(ACL EMNLP RFC NAACL AMiner)
+for d in "${sites[@]}";do python build7.py "$d" >"$d.pre";done
+python check7.py >check7.log
+python rank7.py "${sites[@]}" >rank7.log
+python uniform7.py "${sites[@]}" >uniform7.log
+python variants.py AMiner NAACL RFC >variants.log
+python sch_test.py "${sites[@]}" >sch.log
+python support7.py "${sites[@]}"
+python cold7.py >cold7.log
+python summary7.py
+python plot7.py

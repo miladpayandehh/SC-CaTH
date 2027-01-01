@@ -1,5 +1,19 @@
-# SC-CaTH | Sparse collaboration histories
+# SC-CaTH V7
 
+Byline concordance and candidate sampling for recommending new collaborators from sparse publication histories
+
+The extended experiment evaluates 3,364 annual requests across five archives. The principal comparison is Select versus Walk3, with matched feature controls. The original neural experiments remain a reference. Structural evidence can distinguish histories without necessarily improving held-out ranking.
+
+## V7 workflow
+
+Run bash reproduce.sh in a disposable copy. It regenerates all reference results before running the extension. Use at least 12 GB free disk. Do not mix existing caches from different versions. For the private replication bundle, start with the supplied five coded snapshots. For public reconstruction use the pinned input hashes. Live XML can change. If a check fails, obtain the corresponding archived files before making a numerical comparison. SHA256 for the extra snapshots covers decompressed content.
+
+- external.py reads NAACL volumes and the induced example network distributed at https://github.com/HopeSailor/sch_collaborator_recommendation/tree/a59ebeca78a53e81842831eb6e4438899b49d1c6 . The AMiner label refers only to the selected example. The SCH model files retain the upstream license in SCH_LICENSE. Local import names are adjusted.
+- protocol.py and plan.txt document calendar splits and exploratory choices. build7.py and blocks.py reconstruct features. check7.py verifies targets, memberships, group counts and concentration directly. Run rank7.py and uniform7.py for the two sampling policies. Variants of the original neural model use variants.py. sch_test.py and support7.py fit and evaluate the historical SCH adaptation. cold7.py describes the isolated cohort across years.
+- summary7.py reads the private cache CSV files and recreates the extension tables without fitting. gain100, gain50 and gain25 store mean NDCG at ten. fullR and fullRR store recall at ten and reciprocal rank. choice and tuning record development decisions. Select chooses between UFull and Route. The latter adds cue leaders. UniformFit repeats UFull under the other script as a check. RRF denotes the two-cue RankSum in the paper. Pair omits group features. Refits are separate from the ten-seed reference. Missing cells indicate an unrun configuration. Results are averages over years within each anchor and then over anchors, except annual and census tables.
+- For manuscript artwork run bash export_eps.sh from a clean copy. This calls draw.py followed by plot7.py to insert the new diagram and contrast plot, yielding 15 EPS files. Host timings vary. The root timing tables preserve the reference series. No private candidate scores, bylines, checkpoints or author names belong in the repository.
+
+## Original three-archive experiment
 Career-conditioned temporal hypergraphs for recommending new professional collaborators. This revision studies authors of ACL and EMNLP publications and contributors to RFC documents. The unit of evidence is a dated document. "Career" means observed publication history within one corpus. The study contains no employment histories, supply chain labels or causal recommendation effects.
 
 ## What the evidence supports
@@ -34,7 +48,7 @@ balance.py counts gains, ties and losses in NDCG at ten for anchors with one pri
 
 verify_results.py checks the byline example, enumerates binary relevance sets and reconciles subgroup means. The main run and repeat agree on all 984 compressed NumPy files. The repeat uses the same host and coded records. latency.csv supplies the original timing panel and latency_repeat.csv records the separate run. latency_audit.csv is the most recent run. Execution times can change between runs.
 
-For a clean manuscript plot build, copy the root CSV files to tables/ beside the scripts and run python draw.py. It reads the three corpus logs at the root and writes Fig1.eps through Fig13.eps in article/. Use Liberation Sans and Matplotlib 3.10.8. Alternatively, bash export_eps.sh fills missing CSV files from the root and produces the EPS files directly.
+For the 13 original plots only, copy the root CSV files to tables/ beside the scripts and run python draw.py. It reads the three corpus logs at the root and writes Fig1.eps through Fig13.eps in article/. Use Liberation Sans and Matplotlib 3.10.8. Alternatively, bash export_eps.sh fills missing CSV files from the root and produces the 15 final EPS files.
 
 ## Cost and numerical checks
 

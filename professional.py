@@ -28,6 +28,7 @@ def events(d, raw=False):
             if k == "rfc"
             else ("ACL" if k.startswith("P") or k.endswith("acl") else "EMNLP")
         )
+        if d == "NAACL": group = "NAACL"
         if d != group:
             continue
         root = ET.parse("xml/" + k + ".xml").getroot()
@@ -59,7 +60,7 @@ def events(d, raw=False):
     return sorted((y, tuple(ids[i] for i in m), title) for y, m, title in out)
 
 
-def risk(E, y):
+def risk(E, y, window=4):
     hist = [a for a in E if a[0] < y]
     years = defaultdict(list)
     past = defaultdict(set)
@@ -68,7 +69,7 @@ def risk(E, y):
         for u in e:
             years[u].append(yr)
             past[u].update(e)
-    V = {u for u, v in years.items() if max(v) >= y - 4}
+    V = {u for u, v in years.items() if max(v) >= y - window}
     for yr, e, _ in E:
         if yr == y:
             for u in V.intersection(e):

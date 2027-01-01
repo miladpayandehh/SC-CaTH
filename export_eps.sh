@@ -6,3 +6,4 @@ for file in *.csv; do
     if [ ! -f "tables/$file" ]; then cp "$file" tables/; fi
 done
 python draw.py
+python plot7.py
